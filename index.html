@@ -1,463 +1,507 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reem | Creative Developer</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reem Maher — Full-Stack Developer</title>
+  <meta name="description" content="Full-Stack Developer specializing in React, Next.js, React Native and Gen AI Integration." />
+  <meta property="og:title" content="Reem Maher — Full-Stack Developer" />
+  <meta property="og:description" content="Full-Stack Developer specializing in React, Next.js, React Native and Gen AI Integration." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2310b981'/><text y='.9em' x='50%' text-anchor='middle' font-size='62' font-family='sans-serif' font-weight='800' fill='%230a0f0d'>R</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-    <!-- NAVBAR -->
-    <nav class="navbar">
-        <div class="logo">RM</div>
+  <!-- LOADER -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <svg class="loader-ring" viewBox="0 0 60 60">
+        <circle cx="30" cy="30" r="26" fill="none" stroke-width="2"/>
+      </svg>
+      <span class="loader-logo">RM</span>
+    </div>
+  </div>
 
-        <ul class="nav-links" id="nav-links">
-            <li><a href="#about"      class="nav-item" data-en="About"      data-ar="عني">About</a></li>
-            <li><a href="#skills"     class="nav-item" data-en="Skills"     data-ar="مهاراتي">Skills</a></li>
-            <li><a href="#projects"   class="nav-item" data-en="Projects"   data-ar="مشاريعي">Projects</a></li>
-            <li><a href="#experience" class="nav-item" data-en="Experience" data-ar="خبراتي">Experience</a></li>
-            <li><a href="#services"   class="nav-item" data-en="Services"   data-ar="خدماتي">Services</a></li>
-            <li><a href="#contact"    class="nav-item" data-en="Contact"    data-ar="تواصل">Contact</a></li>
-        </ul>
+  <!-- SCROLL PROGRESS -->
+  <div class="scroll-progress" id="scroll-progress"></div>
 
-        <div class="nav-actions">
-            <button id="lang-toggle" class="lang-btn" aria-label="Toggle language">
-                <i class="fa-solid fa-language"></i> <span id="lang-label">AR</span>
-            </button>
-            <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme">
-                <i class="fa-solid fa-moon"></i>
-            </button>
-            <button class="burger" id="burger" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="#hero" class="logo">RM</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about"      class="nav-item" data-en="About"      data-ar="عني">About</a></li>
+      <li><a href="#skills"     class="nav-item" data-en="Skills"     data-ar="مهاراتي">Skills</a></li>
+      <li><a href="#projects"   class="nav-item" data-en="Projects"   data-ar="مشاريعي">Projects</a></li>
+      <li><a href="#experience" class="nav-item" data-en="Experience" data-ar="خبراتي">Experience</a></li>
+      <li><a href="#services"   class="nav-item" data-en="Services"   data-ar="خدماتي">Services</a></li>
+      <li><a href="#contact"    class="nav-item" data-en="Contact"    data-ar="تواصل">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="lang-toggle" class="icon-btn" aria-label="Toggle language">
+        <i class="fa-solid fa-language"></i>
+        <span id="lang-label">AR</span>
+      </button>
+      <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <button class="burger" id="burger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+
+  <!-- HERO -->
+  <header class="hero" id="hero">
+    <!-- Mesh background -->
+    <div class="mesh-bg" aria-hidden="true">
+      <div class="mesh-orb orb-1"></div>
+      <div class="mesh-orb orb-2"></div>
+      <div class="mesh-orb orb-3"></div>
+    </div>
+
+    <div class="hero-inner">
+      <!-- Left: Vertical socials -->
+      <div class="hero-socials">
+        <a href="https://github.com/Reem712" target="_blank" class="vsocial" title="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#" class="vsocial" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="mailto:reemmaher712@gmail.com" class="vsocial" title="Email"><i class="fa-solid fa-envelope"></i></a>
+        <div class="vsocial-line"></div>
+      </div>
+
+      <!-- Center: Content -->
+      <div class="hero-content">
+        <p class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span data-en="PORTFOLIO — 2026" data-ar="معرض الأعمال — 2026">PORTFOLIO — 2026</span>
+        </p>
+        <h1 class="hero-title">
+          <span data-en="Hi, I'm" data-ar="مرحباً، أنا">Hi, I'm</span>
+          <em class="accent-name"> Reem</em>
+        </h1>
+        <div class="typing-row">
+          <span id="typing-text"></span><span class="cursor-blink">_</span>
         </div>
-    </nav>
+        <p class="hero-desc" data-en="Full-Stack Developer crafting responsive Web Apps, PWAs, and mobile experiences — powered by React, Next.js & Gen AI." data-ar="مطورة Full-Stack متخصصة في تطبيقات الويب المتجاوبة والـ PWA وتطبيقات الموبايل — بقوة React وNext.js والذكاء الاصطناعي.">
+          Full-Stack Developer crafting responsive Web Apps, PWAs, and mobile experiences — powered by React, Next.js &amp; Gen AI.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">
+            <span data-en="View Work" data-ar="أعمالي">View Work</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#contact" class="btn btn-ghost">
+            <span data-en="Let's Talk" data-ar="تواصلي معي">Let's Talk</span>
+          </a>
+          <div class="cv-wrap">
+            <a href="assets/cv/reem-maher-cv.pdf" class="btn btn-outline" download id="cv-btn">
+              <i class="fa-solid fa-file-arrow-down"></i>
+              <span data-en="CV" data-ar="السيرة الذاتية">CV</span>
+            </a>
+            <label class="btn-upload" title="Upload new CV">
+              <i class="fa-solid fa-upload"></i>
+              <input type="file" id="cv-upload" accept=".pdf,.doc,.docx" style="display:none">
+            </label>
+          </div>
+        </div>
+      </div>
 
-    <div class="mobile-overlay" id="mobile-overlay"></div>
-
-    <!-- HERO -->
-    <header class="hero" id="hero">
-        <div class="hero-container">
-            <div class="hero-content">
-                <p class="portfolio-label">
-                    <i class="fa-solid fa-diamond fa-xs"></i>
-                    <span data-en="PORTFOLIO — 2024" data-ar="معرض الأعمال — 2024">PORTFOLIO — 2024</span>
-                </p>
-                <h1>
-                    <span data-en="Hi, I'm" data-ar="مرحباً، أنا">Hi, I'm</span>
-                    <span class="gradient-text"> Reem</span>
-                </h1>
-                <div class="typing-wrapper">
-                    <span id="typing-text"></span><span class="cursor">|</span>
-                </div>
-                <p class="description" data-en="Crafting elegant digital experiences where design meets code. CS graduate blending graphic design intuition with front-end precision." data-ar="أصنع تجارب رقمية أنيقة حيث يلتقي التصميم بالكود. خريجة علوم حاسب تمزج بين حدس التصميم الجرافيكي ودقة تطوير الواجهات.">
-                    Crafting elegant digital experiences where design meets code. CS graduate blending graphic design intuition with front-end precision.
-                </p>
-                <div class="cta-group">
-                    <a href="#projects" class="btn btn-primary">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        <span data-en="View Work" data-ar="أعمالي">View Work</span>
-                    </a>
-                    <a href="#contact" class="btn btn-secondary">
-                        <span data-en="Contact Me" data-ar="تواصلي معي">Contact Me</span>
-                    </a>
-                    <div class="cv-btn-wrap">
-                        <a href="assets/cv/reem cv (1).pdf" class="btn btn-cv" download id="cv-btn">
-                            <i class="fa-solid fa-file-arrow-down"></i>
-                            <span data-en="Download CV" data-ar="تحميل السيرة الذاتية">Download CV</span>
-                        </a>
-                        <label class="btn btn-cv-upload" title="Upload new CV file">
-                            <i class="fa-solid fa-upload"></i>
-                            <input type="file" id="cv-upload" accept=".pdf,.doc,.docx" style="display:none">
-                        </label>
-                    </div>
-                </div>
+      <!-- Right: Photo -->
+      <div class="hero-photo-wrap">
+        <div class="photo-ring-outer">
+          <div class="photo-ring-inner">
+            <img src="assets/imgs/reem img.JPG" alt="Reem Maher" id="hero-img"
+                 onerror="this.parentElement.parentElement.classList.add('no-img')" />
+            <div class="photo-fallback">
+              <i class="fa-solid fa-user"></i>
             </div>
+          </div>
+        </div>
+        <div class="photo-badge">
+          <span class="badge-dot"></span>
+          <span data-en="Open to work" data-ar="متاحة للعمل">Open to work</span>
+        </div>
+      </div>
+    </div>
 
-            <div class="hero-image">
-                <div class="hero-image-frame">
-                    <img src="assets/imgs/reem img.jpeg" alt="Reem" id="hero-img"
-                         onerror="this.parentElement.classList.add('no-img')">
-                    <div class="img-placeholder">
-                        <i class="fa-solid fa-image"></i>
-                        <p data-en="Set your photo: src=&quot;yourphoto.jpg&quot;" data-ar="ضعي مسار صورتك: src=&quot;yourphoto.jpg&quot;">Set your photo: src="yourphoto.jpg"</p>
-                    </div>
-                    <div class="image-badge">
-                        <span class="dot-green"></span>
-                        <span data-en="Available for work" data-ar="متاحة للعمل">Available for work</span>
-                    </div>
-                </div>
+    <div class="hero-scroll">
+      <span class="scroll-label" data-en="Scroll" data-ar="مرر">Scroll</span>
+      <div class="scroll-track"><div class="scroll-thumb"></div></div>
+    </div>
+  </header>
+
+  <!-- MARQUEE -->
+  <div class="marquee-section" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-inner">
+        <span>React.js</span><span class="sep">✦</span>
+        <span>Next.js</span><span class="sep">✦</span>
+        <span>TypeScript</span><span class="sep">✦</span>
+        <span>React Native</span><span class="sep">✦</span>
+        <span>Tailwind CSS</span><span class="sep">✦</span>
+        <span>Node.js</span><span class="sep">✦</span>
+        <span>MongoDB</span><span class="sep">✦</span>
+        <span>Express.js</span><span class="sep">✦</span>
+        <span>Figma</span><span class="sep">✦</span>
+        <span>Gen AI</span><span class="sep">✦</span>
+        <span>WordPress</span><span class="sep">✦</span>
+        <span>REST APIs</span><span class="sep">✦</span>
+        <!-- duplicate for seamless loop -->
+        <span>React.js</span><span class="sep">✦</span>
+        <span>Next.js</span><span class="sep">✦</span>
+        <span>TypeScript</span><span class="sep">✦</span>
+        <span>React Native</span><span class="sep">✦</span>
+        <span>Tailwind CSS</span><span class="sep">✦</span>
+        <span>Node.js</span><span class="sep">✦</span>
+        <span>MongoDB</span><span class="sep">✦</span>
+        <span>Express.js</span><span class="sep">✦</span>
+        <span>Figma</span><span class="sep">✦</span>
+        <span>Gen AI</span><span class="sep">✦</span>
+        <span>WordPress</span><span class="sep">✦</span>
+        <span>REST APIs</span><span class="sep">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" class="section about-section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-left reveal">
+          <p class="section-eyebrow" data-en="ABOUT ME" data-ar="عن نفسي">ABOUT ME</p>
+          <h2 class="section-heading">
+            <span data-en="Where Design" data-ar="حيث يلتقي">Where Design</span><br>
+            <em data-en="Meets Engineering" data-ar="التصميم بالهندسة">Meets Engineering</em>
+          </h2>
+          <div class="about-body">
+            <p class="lead-p" data-en="Computer Science graduate from AASTMT (2025), currently in ITI's intensive program for Front-End & Cross-Platform Mobile Development with Gen AI Integration." data-ar="خريجة علوم الحاسب من الأكاديمية البحرية (2025)، أعمل حالياً على تطوير مهاراتي في منحة ITI لتطوير الواجهات وتطبيقات الموبايل بالذكاء الاصطناعي.">
+              Computer Science graduate from AASTMT (2025), currently in ITI's intensive program for Front-End &amp; Cross-Platform Mobile Development with Gen AI Integration.
+            </p>
+            <p data-en="Skilled in React.js, Next.js, React Native, TypeScript, and Tailwind CSS v4 — building intuitive UIs backed by robust APIs and databases." data-ar="أجيد React.js وNext.js وReact Native وTypeScript لبناء واجهات سلسة مدعومة بـ APIs وقواعد بيانات قوية.">
+              Skilled in React.js, Next.js, React Native, TypeScript, and Tailwind CSS v4 — building intuitive UIs backed by robust APIs and databases.
+            </p>
+            <p data-en="Focused on performance, clean code, and SOLID principles to deliver scalable full-stack solutions." data-ar="أركز على الأداء والكود النظيف ومبادئ SOLID لتقديم حلول برمجية متكاملة وقابلة للتوسع.">
+              Focused on performance, clean code, and SOLID principles to deliver scalable full-stack solutions.
+            </p>
+          </div>
+          <div class="about-stats">
+            <div class="stat reveal-stagger">
+              <span class="stat-n" data-target="5">0</span><span class="stat-plus">+</span>
+              <span class="stat-l" data-en="Technologies" data-ar="تقنيات">Technologies</span>
             </div>
-        </div>
-
-        <div class="scroll-indicator">
-            <span class="scroll-text" data-en="Scroll" data-ar="مرر">Scroll</span>
-            <span class="scroll-line"></span>
-        </div>
-    </header>
-
-    <!-- ABOUT -->
-    <section id="about" class="about-section">
-        <div class="container">
-            <div class="about-wrapper">
-                <div class="about-text">
-                    <span class="section-badge">
-                        <i class="fa-solid fa-diamond fa-xs"></i>
-                        <span data-en="ABOUT ME" data-ar="عن نفسي">ABOUT ME</span>
-                    </span>
-                    <h2 class="about-heading">
-                        <span data-en="Where Design" data-ar="حيث يلتقي">Where Design</span><br>
-                        <span class="gradient-text" data-en="Meets Engineering" data-ar="التصميم بالهندسة">Meets Engineering</span>
-                    </h2>
-                    <div class="about-paragraphs">
-                        <p class="p-lead"
-                            data-en="Computer Science graduate from AASTMT, currently sharpening my skills at ITI in Front-End & Cross-Platform Mobile Development."
-                            data-ar="خريجة علوم الحاسب من AASTMT، أطور مهاراتي حاليًا في ITI في مجال تطوير الواجهات الأمامية والتطبيقات المتعددة المنصات.">
-                            Computer Science graduate from AASTMT, currently sharpening my skills at ITI in Front-End & Cross-Platform Mobile Development.
-                        </p>
-                        <p data-en="My journey started with graphic design — giving me a natural eye for color, layout, and typography. That design-first mindset now fuels every line of code I write."
-                           data-ar="بدأت رحلتي مع التصميم الجرافيكي، مما منحني عينًا طبيعية للألوان والتخطيط والخطوط. هذه العقلية التصميمية الآن تُغذّي كل سطر كود أكتبه.">
-                            My journey started with graphic design — giving me a natural eye for color, layout, and typography. That design-first mindset now fuels every line of code I write.
-                        </p>
-                        <p data-en="I believe great interfaces are invisible: they guide, delight, and get out of the way. I build with performance and accessibility in mind, always."
-                           data-ar="أؤمن أن الواجهات الرائعة غير مرئية: توجّه، تُسعد، وتختفي. أبني دائمًا مع التفكير في الأداء وسهولة الوصول.">
-                            I believe great interfaces are invisible: they guide, delight, and get out of the way. I build with performance and accessibility in mind, always.
-                        </p>
-                    </div>
-                    <div class="about-stats">
-                        <div class="stat">
-                            <span class="stat-num">3+</span>
-                            <span class="stat-label" data-en="Years Design" data-ar="سنوات تصميم">Years Design</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-num">20+</span>
-                            <span class="stat-label" data-en="Projects" data-ar="مشروع">Projects</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-num">10+</span>
-                            <span class="stat-label" data-en="Clients" data-ar="عميل">Clients</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-cards-grid">
-                    <div class="feature-card">
-                        <div class="icon-wrapper"><i class="fa-solid fa-code"></i></div>
-                        <h3 data-en="Front-End Dev" data-ar="تطوير الواجهات">Front-End Dev</h3>
-                        <p data-en="React, TypeScript & modern web" data-ar="React وTypeScript والويب الحديث">React, TypeScript & modern web</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="icon-wrapper"><i class="fa-solid fa-pen-ruler"></i></div>
-                        <h3 data-en="Design Eye" data-ar="حس تصميمي">Design Eye</h3>
-                        <p data-en="Figma, Photoshop & Illustrator" data-ar="فيجما وفوتوشوب وإليستريتور">Figma, Photoshop & Illustrator</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="icon-wrapper"><i class="fa-solid fa-layer-group"></i></div>
-                        <h3 data-en="Full-Stack" data-ar="فول ستاك">Full-Stack</h3>
-                        <p data-en="Node.js, MongoDB & SQL" data-ar="Node.js وMongoDB وSQL">Node.js, MongoDB & SQL</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="icon-wrapper"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-                        <h3 data-en="UI/UX Focus" data-ar="تصميم UI/UX">UI/UX Focus</h3>
-                        <p data-en="Responsive & pixel-perfect" data-ar="متجاوب ودقيق للبكسل">Responsive & pixel-perfect</p>
-                    </div>
-                </div>
+            <div class="stat reveal-stagger">
+              <span class="stat-n" data-target="10">0</span><span class="stat-plus">+</span>
+              <span class="stat-l" data-en="Projects" data-ar="مشروع">Projects</span>
             </div>
-        </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section class="skills-section" id="skills">
-        <div class="container">
-            <span class="section-badge">
-                <i class="fa-solid fa-diamond fa-xs"></i>
-                <span data-en="SKILLS" data-ar="المهارات">SKILLS</span>
-            </span>
-            <h2 class="section-title">
-                <span data-en="Tools &amp; " data-ar="أدوات و">Tools &amp; </span><span class="gradient-text" data-en="Technologies" data-ar="تقنيات">Technologies</span>
-            </h2>
-            <div class="skills-container">
-                <div class="skill-card">
-                    <h3><i class="fa-solid fa-display"></i> <span data-en="Frontend" data-ar="الواجهة الأمامية">Frontend</span></h3>
-                    <div class="skill"><div class="label">HTML / CSS <span>95%</span></div><div class="bar"><span style="width:95%"></span></div></div>
-                    <div class="skill"><div class="label">JavaScript <span>90%</span></div><div class="bar"><span style="width:90%"></span></div></div>
-                    <div class="skill"><div class="label">React.js <span>85%</span></div><div class="bar"><span style="width:85%"></span></div></div>
-                    <div class="skill"><div class="label">TypeScript <span>75%</span></div><div class="bar"><span style="width:75%"></span></div></div>
-                    <div class="skill"><div class="label">Tailwind CSS <span>90%</span></div><div class="bar"><span style="width:90%"></span></div></div>
-                </div>
-                <div class="skill-card">
-                    <h3><i class="fa-solid fa-server"></i> <span data-en="Backend" data-ar="الخادم">Backend</span></h3>
-                    <div class="skill"><div class="label">Node.js <span>70%</span></div><div class="bar"><span style="width:70%"></span></div></div>
-                    <div class="skill"><div class="label">MongoDB <span>65%</span></div><div class="bar"><span style="width:65%"></span></div></div>
-                    <div class="skill"><div class="label">PHP <span>60%</span></div><div class="bar"><span style="width:60%"></span></div></div>
-                    <div class="skill"><div class="label">SQL <span>70%</span></div><div class="bar"><span style="width:70%"></span></div></div>
-                </div>
-                <div class="skill-card">
-                    <h3><i class="fa-solid fa-palette"></i> <span data-en="Design Tools" data-ar="أدوات التصميم">Design Tools</span></h3>
-                    <div class="skill"><div class="label">Figma <span>90%</span></div><div class="bar"><span style="width:90%"></span></div></div>
-                    <div class="skill"><div class="label">Photoshop <span>85%</span></div><div class="bar"><span style="width:85%"></span></div></div>
-                    <div class="skill"><div class="label">Illustrator <span>80%</span></div><div class="bar"><span style="width:80%"></span></div></div>
-                    <div class="skill"><div class="label">GitHub <span>75%</span></div><div class="bar"><span style="width:75%"></span></div></div>
-                </div>
+            <div class="stat reveal-stagger">
+              <span class="stat-n" data-target="100">0</span><span class="stat-plus">%</span>
+              <span class="stat-l" data-en="Commitment" data-ar="التزام">Commitment</span>
             </div>
+          </div>
         </div>
-    </section>
 
-    <!-- PROJECTS -->
-     
-    <section class="projects-section" id="projects">
-        <div class="container">
-            <span class="section-badge">
-                <i class="fa-solid fa-diamond fa-xs"></i>
-                <span data-en="PROJECTS" data-ar="المشاريع">PROJECTS</span>
-            </span>
-            <h2 class="section-title">
-                <span data-en="Selected " data-ar="أبرز ">Selected </span><span class="gradient-text" data-en="Work" data-ar="الأعمال">Work</span>
-            </h2>
-<div class="projects-grid">
+        <div class="about-right">
+          <div class="feat-grid">
+            <div class="feat-card reveal-stagger">
+              <div class="feat-icon"><i class="fa-solid fa-code"></i></div>
+              <h3 data-en="Front-End Dev" data-ar="تطوير الواجهات">Front-End Dev</h3>
+              <p data-en="React, Next.js, TypeScript & Tailwind" data-ar="React و Next.js و TypeScript">React, Next.js, TypeScript & Tailwind</p>
+            </div>
+            <div class="feat-card reveal-stagger">
+              <div class="feat-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+              <h3 data-en="Mobile & PWA" data-ar="تطبيقات الموبايل">Mobile & PWA</h3>
+              <p data-en="React Native, Expo & Cross-Platform" data-ar="React Native و Expo">React Native, Expo & Cross-Platform</p>
+            </div>
+            <div class="feat-card reveal-stagger">
+              <div class="feat-icon"><i class="fa-solid fa-server"></i></div>
+              <h3 data-en="Back-End" data-ar="الخوادم والبيانات">Back-End</h3>
+              <p data-en="Node.js, Express, MongoDB & PHP" data-ar="Node.js و MongoDB و PHP">Node.js, Express, MongoDB & PHP</p>
+            </div>
+            <div class="feat-card reveal-stagger">
+              <div class="feat-icon"><i class="fa-solid fa-brain"></i></div>
+              <h3 data-en="Gen AI" data-ar="الذكاء الاصطناعي">Gen AI</h3>
+              <p data-en="SOLID, Design Patterns & AI Tools" data-ar="مبادئ SOLID وأدوات الذكاء الاصطناعي">SOLID, Design Patterns & AI Tools</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section skills-section" id="skills">
+    <div class="container">
+      <p class="section-eyebrow reveal" data-en="SKILLS" data-ar="المهارات">SKILLS</p>
+      <h2 class="section-heading reveal">
+        <span data-en="Tools & " data-ar="أدوات و">Tools & </span><em data-en="Technologies" data-ar="تقنيات">Technologies</em>
+      </h2>
+      <div class="tech-grid reveal">
+        <div class="tech-item" data-tip="React.js / Next.js"><i class="fa-brands fa-react"></i><span>React</span></div>
+        <div class="tech-item" data-tip="TypeScript"><i class="fa-brands fa-js"></i><span>TypeScript</span></div>
+        <div class="tech-item" data-tip="React Native / Expo"><i class="fa-solid fa-mobile-screen"></i><span>RN / Expo</span></div>
+        <div class="tech-item" data-tip="Tailwind CSS v4"><i class="fa-solid fa-wind"></i><span>Tailwind</span></div>
+        <div class="tech-item" data-tip="Node.js / Express.js"><i class="fa-brands fa-node-js"></i><span>Node.js</span></div>
+        <div class="tech-item" data-tip="MongoDB / SQL"><i class="fa-solid fa-database"></i><span>MongoDB</span></div>
+        <div class="tech-item" data-tip="PHP"><i class="fa-brands fa-php"></i><span>PHP</span></div>
+        <div class="tech-item" data-tip="RESTful APIs"><i class="fa-solid fa-plug"></i><span>REST APIs</span></div>
+        <div class="tech-item" data-tip="Git & GitHub"><i class="fa-brands fa-github"></i><span>Git</span></div>
+        <div class="tech-item" data-tip="Figma"><i class="fa-brands fa-figma"></i><span>Figma</span></div>
+        <div class="tech-item" data-tip="WordPress CMS"><i class="fa-brands fa-wordpress"></i><span>WordPress</span></div>
+        <div class="tech-item" data-tip="Postman"><i class="fa-solid fa-flask"></i><span>Postman</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section projects-section" id="projects">
+    <div class="container">
+      <p class="section-eyebrow reveal" data-en="PROJECTS" data-ar="المشاريع">PROJECTS</p>
+      <h2 class="section-heading reveal">
+        <span data-en="Selected " data-ar="أبرز ">Selected </span><em data-en="Work" data-ar="الأعمال">Work</em>
+      </h2>
+
+      <!-- Projects Grid — 4 uniform cards -->
+      <div class="proj-grid">
 
   <!-- QASSET PLUS -->
-  <div class="project-card project-featured">
-    <div class="project-image" style="position:relative;">
-      <img src="assets/imgs/cover lp.png" alt="QASSET PLUS" style="width:100%; height:100%; object-fit:cover; display:block;">
-      <div class="project-overlay">
-        <a href="https://qasset-plus1.vercel.app/" target="_blank" class="project-link">
+  <div class="proj-card reveal">
+    <div class="proj-img">
+      <img src="assets/imgs/cover lp.png" alt="QASSET PLUS" />
+      <div class="proj-overlay">
+        <a href="https://qasset-plus1.vercel.app/" target="_blank" class="proj-btn">
           <i class="fa-solid fa-arrow-up-right-from-square"></i>
           <span data-en="Live Demo" data-ar="الموقع المباشر">Live Demo</span>
         </a>
       </div>
+      <span class="proj-num">01</span>
     </div>
-    <div class="project-info">
-      <div class="project-tags"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">Dashboard</span></div>
+    <div class="proj-body">
+      <div class="proj-tags">
+        <span class="tag">Next.js</span>
+        <span class="tag">React</span>
+        <span class="tag">Dashboard</span>
+      </div>
       <h3 data-en="QASSET PLUS" data-ar="قاسيت بلس">QASSET PLUS</h3>
-      <p data-en="Full platform for smartphone installments with admin dashboard (7 sections), RTL/LTR support, dark mode." data-ar="منصة متكاملة لتقسيط الهواتف مع لوحة تحكم إدارية بـ 7 أقسام ودعم عربي وداكن/فاتح.">Full platform for smartphone installments with admin dashboard (7 sections), RTL/LTR support, dark mode.</p>
+      <p data-en="Full platform for smartphone installments with admin dashboard (7 sections), RTL/LTR support, dark mode."
+         data-ar="منصة متكاملة لتقسيط الهواتف مع لوحة تحكم إدارية بـ 7 أقسام ودعم عربي وداكن/فاتح.">
+        Full platform for smartphone installments with admin dashboard (7 sections), RTL/LTR support, dark mode.
+      </p>
     </div>
   </div>
 
   <!-- CineExplorer -->
-  <div class="project-card">
-    <div class="project-image" style="position:relative;">
-      <img src="assets/imgs/cover movie.png" alt="CineExplorer" style="width:100%; height:100%; object-fit:cover; display:block;">
-      <div class="project-overlay">
-        <a href="https://movie-app-kappa-drab.vercel.app/home" target="_blank" class="project-link">
+  <div class="proj-card reveal">
+    <div class="proj-img">
+      <img src="assets/imgs/cover movie.png" alt="CineExplorer" />
+      <div class="proj-overlay">
+        <a href="https://movie-app-kappa-drab.vercel.app/home" target="_blank" class="proj-btn">
           <i class="fa-solid fa-arrow-up-right-from-square"></i>
           <span data-en="Live Demo" data-ar="الموقع المباشر">Live Demo</span>
         </a>
       </div>
+      <span class="proj-num">02</span>
     </div>
-    <div class="project-info">
-      <div class="project-tags"><span class="tag">Next.js 14</span><span class="tag">TypeScript</span><span class="tag">TMDB API</span></div>
+    <div class="proj-body">
+      <div class="proj-tags">
+        <span class="tag">Next.js 14</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">TMDB API</span>
+      </div>
       <h3 data-en="CineExplorer" data-ar="سين إكسبلورر">CineExplorer</h3>
-      <p data-en="Movie discovery platform with search, favorites, watchlist, auth, and dark/light mode." data-ar="منصة استكشاف أفلام مع بحث وقائمة مفضلة ومشاهدة ونظام مصادقة.">Movie discovery platform with search, favorites, watchlist, auth, and dark/light mode.</p>
+      <p data-en="Movie discovery platform with search, favorites, watchlist, auth, and dark/light mode."
+         data-ar="منصة استكشاف أفلام مع بحث وقائمة مفضلة ومشاهدة ونظام مصادقة.">
+        Movie discovery platform with search, favorites, watchlist, auth, and dark/light mode.
+      </p>
     </div>
   </div>
 
   <!-- Velvet Crumbs -->
-  <div class="project-card">
-    <div class="project-image" style="position:relative;">
-      <img src="assets/imgs/Screenshot 2026-02-13 231543.png" alt="Velvet Crumbs" style="width:100%; height:100%; object-fit:cover; display:block;">
-      <div class="project-overlay">
-        <a href="https://velvet-crumbs-fawn.vercel.app/" target="_blank" class="project-link">
+  <div class="proj-card reveal">
+    <div class="proj-img">
+      <img src="assets/imgs/Screenshot 2026-02-13 231543.png" alt="Velvet Crumbs" />
+      <div class="proj-overlay">
+        <a href="https://velvet-crumbs-fawn.vercel.app/" target="_blank" class="proj-btn">
           <i class="fa-solid fa-arrow-up-right-from-square"></i>
           <span data-en="Live Demo" data-ar="الموقع المباشر">Live Demo</span>
         </a>
       </div>
+      <span class="proj-num">03</span>
     </div>
-    <div class="project-info">
-      <div class="project-tags"><span class="tag">React 18</span><span class="tag">Tailwind CSS</span><span class="tag">Vite</span></div>
+    <div class="proj-body">
+      <div class="proj-tags">
+        <span class="tag">React 18</span>
+        <span class="tag">Tailwind CSS</span>
+        <span class="tag">Vite</span>
+      </div>
       <h3 data-en="Velvet Crumbs" data-ar="فيلفيت كرامبز">Velvet Crumbs</h3>
-      <p data-en="Luxury sweets e-commerce with cart, filtering, price sorting, and dark mode." data-ar="متجر حلويات فاخر مع سلة تسوق وفلترة وترتيب بالسعر ووضع داكن.">Luxury sweets e-commerce with cart, filtering, price sorting, and dark mode.</p>
+      <p data-en="Luxury sweets e-commerce with cart, filtering, price sorting, and dark mode."
+         data-ar="متجر حلويات فاخر مع سلة تسوق وفلترة وترتيب بالسعر ووضع داكن.">
+        Luxury sweets e-commerce with cart, filtering, price sorting, and dark mode.
+      </p>
     </div>
   </div>
 
   <!-- Emeralda -->
-  <div class="project-card">
-    <div class="project-image" style="position:relative;">
-      <img src="assets/imgs/Screenshot 2026-02-05 075901.png" alt="Emeralda" style="width:100%; height:100%; object-fit:cover; display:block;">
-      <div class="project-overlay">
-        <a href="https://emeraldd.vercel.app/" target="_blank" class="project-link">
+  <div class="proj-card reveal">
+    <div class="proj-img">
+      <img src="assets/imgs/Screenshot 2026-02-05 075901.png" alt="Emeralda" />
+      <div class="proj-overlay">
+        <a href="https://emeraldd.vercel.app/" target="_blank" class="proj-btn">
           <i class="fa-solid fa-arrow-up-right-from-square"></i>
           <span data-en="Live Demo" data-ar="الموقع المباشر">Live Demo</span>
         </a>
       </div>
+      <span class="proj-num">04</span>
     </div>
-    <div class="project-info">
-      <div class="project-tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Full Stack</span></div>
+    <div class="proj-body">
+      <div class="proj-tags">
+        <span class="tag">PHP</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">Full Stack</span>
+      </div>
       <h3 data-en="Emeralda" data-ar="إيميرالدا">Emeralda</h3>
-      <p data-en="Full-stack luxury jewelry store with admin dashboard, inventory management, and secure auth." data-ar="متجر مجوهرات فاخر Full Stack مع لوحة تحكم وإدارة مخزون وحماية بيانات.">Full-stack luxury jewelry store with admin dashboard, inventory management, and secure auth.</p>
+      <p data-en="Full-stack luxury jewelry store with admin dashboard, inventory management, and secure auth."
+         data-ar="متجر مجوهرات فاخر Full Stack مع لوحة تحكم وإدارة مخزون وحماية بيانات.">
+        Full-stack luxury jewelry store with admin dashboard, inventory management, and secure auth.
+      </p>
     </div>
   </div>
 
 </div>
-        </div>
-    </section>
+  </section>
 
-    <!-- EXPERIENCE -->
-    <section class="experience-section" id="experience">
-        <div class="container">
-            <span class="section-badge">
-                <i class="fa-solid fa-diamond fa-xs"></i>
-                <span data-en="EXPERIENCE" data-ar="الخبرات">EXPERIENCE</span>
-            </span>
-            <h2 class="section-title">
-                <span data-en="My " data-ar="مسيرتي ">My </span><span class="gradient-text" data-en="Journey" data-ar="المهنية">Journey</span>
-            </h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="circle"><i class="fa-solid fa-graduation-cap"></i></div>
-                    <div class="content">
-                        <span class="date" data-en="2024 — Present" data-ar="2024 — الآن">2024 — Present</span>
-                        <h3 data-en="ITI Student" data-ar="طالبة ITI">ITI Student</h3>
-                        <p class="role"><i class="fa-solid fa-location-dot"></i> <span data-en="Front-End & Cross-Platform Mobile Development" data-ar="تطوير الواجهات وتطبيقات الموبايل">Front-End & Cross-Platform Mobile Development</span></p>
-                        <p data-en="Intensive professional training in modern front-end frameworks, React Native, and cross-platform mobile development." data-ar="تدريب مكثف على أطر العمل الحديثة وReact Native وتطوير تطبيقات الموبايل.">Intensive professional training in modern front-end frameworks, React Native, and cross-platform mobile development.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="circle"><i class="fa-solid fa-briefcase"></i></div>
-                    <div class="content">
-                        <span class="date" data-en="2022 — Present" data-ar="2022 — الآن">2022 — Present</span>
-                        <h3 data-en="Freelance Graphic Designer" data-ar="مصممة جرافيك مستقلة">Freelance Graphic Designer</h3>
-                        <p class="role"><i class="fa-solid fa-location-dot"></i> <span data-en="Remote" data-ar="عن بعد">Remote</span></p>
-                        <p data-en="Creating brand identities, social media designs, and marketing materials for diverse clients." data-ar="تصميم هويات بصرية وتصاميم سوشيال ميديا ومواد تسويقية لعملاء متنوعين.">Creating brand identities, social media designs, and marketing materials for diverse clients.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="circle"><i class="fa-solid fa-building-columns"></i></div>
-                    <div class="content">
-                        <span class="date" data-en="2020 — 2024" data-ar="2020 — 2024">2020 — 2024</span>
-                        <h3 data-en="CS Graduate" data-ar="خريجة علوم الحاسب">CS Graduate</h3>
-                        <p class="role"><i class="fa-solid fa-location-dot"></i> <span data-en="Arab Academy for Science, Maritime & Technology" data-ar="الأكاديمية العربية للعلوم والتكنولوجيا والنقل البحري">Arab Academy for Science, Maritime & Technology</span></p>
-                        <p data-en="Bachelor's in Computer Science with coursework in algorithms, data structures, databases, and software engineering." data-ar="بكالوريوس في علوم الحاسب مع دراسة الخوارزميات وهياكل البيانات وقواعد البيانات وهندسة البرمجيات.">Bachelor's in Computer Science with coursework in algorithms, data structures, databases, and software engineering.</p>
-                    </div>
-                </div>
-            </div>
+  <!-- EXPERIENCE -->
+  <section class="section experience-section" id="experience">
+    <div class="container">
+      <p class="section-eyebrow reveal" data-en="EXPERIENCE" data-ar="الخبرات">EXPERIENCE</p>
+      <h2 class="section-heading reveal">
+        <span data-en="My " data-ar="مسيرتي ">My </span><em data-en="Journey" data-ar="المهنية">Journey</em>
+      </h2>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-dot"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="tl-body">
+            <span class="tl-date" data-en="Jan 2026 — Jun 2026" data-ar="يناير 2026 — يونيو 2026">Jan 2026 — Jun 2026</span>
+            <h3 data-en="ITI Intensive Training Program" data-ar="تدريب ITI المكثف">ITI Intensive Training Program</h3>
+            <p class="tl-role"><i class="fa-solid fa-location-dot"></i> <span data-en="Front-End & Cross-Platform Mobile + Gen AI" data-ar="تطوير الواجهات وتطبيقات الموبايل والذكاء الاصطناعي">Front-End & Cross-Platform Mobile + Gen AI</span></p>
+            <p data-en="Intensive professional training focusing on modern web, mobile, and AI integration." data-ar="تدريب مهني مكثف مع تركيز على الويب والموبايل ودمج الذكاء الاصطناعي.">Intensive professional training focusing on modern web, mobile, and AI integration.</p>
+          </div>
         </div>
-    </section>
-
-    <!-- SERVICES -->
-    <section class="services-section" id="services">
-        <div class="container">
-            <span class="section-badge">
-                <i class="fa-solid fa-diamond fa-xs"></i>
-                <span data-en="SERVICES" data-ar="الخدمات">SERVICES</span>
-            </span>
-            <h2 class="section-title">
-                <span data-en="What I " data-ar="ماذا ">What I </span><span class="gradient-text" data-en="Offer" data-ar="أقدم">Offer</span>
-            </h2>
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-number">01</div>
-                    <div class="service-icon"><i class="fa-solid fa-globe"></i></div>
-                    <h3 data-en="Web Development" data-ar="تطوير المواقع">Web Development</h3>
-                    <p data-en="Modern, responsive websites and web apps built with React, TypeScript, and cutting-edge tools." data-ar="مواقع وتطبيقات ويب حديثة ومتجاوبة باستخدام React وTypeScript وأحدث الأدوات.">Modern, responsive websites and web apps built with React, TypeScript, and cutting-edge tools.</p>
-                    <ul class="service-list">
-                        <li data-en="React / Next.js apps" data-ar="تطبيقات React / Next.js">React / Next.js apps</li>
-                        <li data-en="Responsive design" data-ar="تصميم متجاوب">Responsive design</li>
-                        <li data-en="Performance optimization" data-ar="تحسين الأداء">Performance optimization</li>
-                    </ul>
-                </div>
-                <div class="service-card">
-                    <div class="service-number">02</div>
-                    <div class="service-icon"><i class="fa-solid fa-mobile-screen"></i></div>
-                    <h3 data-en="Mobile Development" data-ar="تطوير الموبايل">Mobile Development</h3>
-                    <p data-en="Cross-platform mobile applications for iOS and Android using React Native." data-ar="تطبيقات موبايل متعددة المنصات لـ iOS وAndroid باستخدام React Native.">Cross-platform mobile applications for iOS and Android using React Native.</p>
-                    <ul class="service-list">
-                        <li data-en="React Native apps" data-ar="تطبيقات React Native">React Native apps</li>
-                        <li data-en="iOS & Android" data-ar="iOS وAndroid">iOS & Android</li>
-                        <li data-en="App store deployment" data-ar="نشر على المتاجر">App store deployment</li>
-                    </ul>
-                </div>
-                <div class="service-card">
-                    <div class="service-number">03</div>
-                    <div class="service-icon"><i class="fa-solid fa-pen-nib"></i></div>
-                    <h3 data-en="UI/UX Design" data-ar="تصميم UI/UX">UI/UX Design</h3>
-                    <p data-en="User-centered interface design blending aesthetics with usability." data-ar="تصميم واجهات تتمحور حول المستخدم وتمزج الجماليات بالسهولة.">User-centered interface design blending aesthetics with usability.</p>
-                    <ul class="service-list">
-                        <li data-en="Figma prototypes" data-ar="نماذج Figma">Figma prototypes</li>
-                        <li data-en="Design systems" data-ar="أنظمة تصميم">Design systems</li>
-                        <li data-en="User research" data-ar="بحث المستخدم">User research</li>
-                    </ul>
-                </div>
-                <div class="service-card">
-                    <div class="service-number">04</div>
-                    <div class="service-icon"><i class="fa-solid fa-swatchbook"></i></div>
-                    <h3 data-en="Brand & Graphic Design" data-ar="الهوية البصرية">Brand & Graphic Design</h3>
-                    <p data-en="Visual identity from logo to full brand guidelines and digital assets." data-ar="الهوية البصرية من الشعار إلى الدليل الكامل والأصول الرقمية.">Visual identity from logo to full brand guidelines and digital assets.</p>
-                    <ul class="service-list">
-                        <li data-en="Logo & identity" data-ar="شعار وهوية">Logo & identity</li>
-                        <li data-en="Social media design" data-ar="تصميم سوشيال ميديا">Social media design</li>
-                        <li data-en="Marketing materials" data-ar="مواد تسويقية">Marketing materials</li>
-                    </ul>
-                </div>
-            </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot"><i class="fa-solid fa-building-columns"></i></div>
+          <div class="tl-body">
+            <span class="tl-date" data-en="2021 — 2025" data-ar="2021 — 2025">2021 — 2025</span>
+            <h3 data-en="CS Graduate — AASTMT" data-ar="خريجة علوم الحاسب — AASTMT">CS Graduate — AASTMT</h3>
+            <p class="tl-role"><i class="fa-solid fa-location-dot"></i> <span data-en="Arab Academy for Science, Technology & Maritime Transport" data-ar="الأكاديمية العربية للعلوم والتكنولوجيا والنقل البحري">Arab Academy for Science, Technology & Maritime Transport</span></p>
+            <p data-en="Bachelor of Computer Science — Very Good overall grade." data-ar="بكالوريوس علوم الحاسب — تقدير عام جيد جداً.">Bachelor of Computer Science — Very Good overall grade.</p>
+          </div>
         </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="contact-section" id="contact">
-        <div class="container">
-            <span class="section-badge">
-                <i class="fa-solid fa-diamond fa-xs"></i>
-                <span data-en="CONTACT" data-ar="التواصل">CONTACT</span>
-            </span>
-            <h2 class="section-title">
-                <span data-en="Let's " data-ar="لنبدأ ">Let's </span><span class="gradient-text" data-en="Connect" data-ar="التواصل">Connect</span>
-            </h2>
-            <div class="contact-container">
-                <form class="contact-form" id="contact-form">
-                    <div class="form-row">
-                        <input type="text"  id="f-name"    data-placeholder-en="Name"            data-placeholder-ar="الاسم"              placeholder="Name"          required>
-                        <input type="email" id="f-email"   data-placeholder-en="Email"           data-placeholder-ar="البريد الإلكتروني"  placeholder="Email"         required>
-                    </div>
-                    <input type="text"      id="f-subject" data-placeholder-en="Subject"         data-placeholder-ar="الموضوع"            placeholder="Subject">
-                    <textarea              id="f-message"  data-placeholder-en="Your message..." data-placeholder-ar="رسالتك..."           placeholder="Your message..." rows="5"></textarea>
-                    <button type="submit" class="send-btn" id="send-btn">
-                        <i class="fa-solid fa-paper-plane"></i>
-                        <span data-en="Send Message" data-ar="إرسال الرسالة">Send Message</span>
-                    </button>
-                    <p class="form-success" id="form-success">
-                        <i class="fa-solid fa-circle-check"></i>
-                        <span data-en="Message sent! I'll get back to you soon." data-ar="تم الإرسال! سأتواصل معك قريبًا.">Message sent! I'll get back to you soon.</span>
-                    </p>
-                </form>
-                <div class="contact-info">
-                    <h3 data-en="Get in touch" data-ar="تواصلي معي">Get in touch</h3>
-                    <p data-en="Always open to new opportunities, collaborations, or a friendly chat about design and code." data-ar="دائمًا منفتحة على الفرص الجديدة والتعاون أو محادثة ودية عن التصميم والكود.">Always open to new opportunities, collaborations, or a friendly chat about design and code.</p>
-                    <div class="info-box"><span class="icon"><i class="fa-solid fa-envelope"></i></span><p>reemmaher712@gmail.com</p></div>
-                    <div class="info-box"><span class="icon"><i class="fa-solid fa-phone"></i></span><p>+20 115 353 3138</p></div>
-                    <div class="info-box"><span class="icon"><i class="fa-solid fa-location-dot"></i></span><p data-en="Cairo, Egypt" data-ar="القاهرة، مصر">Cairo, Egypt</p></div>
-                    <h4 data-en="Socials" data-ar="التواصل الاجتماعي">Socials</h4>
-                    <div class="socials">
-                        <a href="#" class="social-icon" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                        <a href="#" class="social-icon" title="GitHub"><i class="fa-brands fa-github"></i></a>
-                        <a href="#" class="social-icon" title="Behance"><i class="fa-brands fa-behance"></i></a>
-                        <a href="#" class="social-icon" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                    </div>
-                </div>
-            </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot"><i class="fa-solid fa-users"></i></div>
+          <div class="tl-body">
+            <span class="tl-date" data-en="2023 — 2024" data-ar="2023 — 2024">2023 — 2024</span>
+            <h3 data-en="Core Team Member — GDSC AAST" data-ar="عضو فريق أساسي — GDSC AAST">Core Team Member — GDSC AAST</h3>
+            <p class="tl-role"><i class="fa-solid fa-location-dot"></i> <span data-en="Robotics Team (Volunteer)" data-ar="فريق الروبوتات (تطوع)">Robotics Team (Volunteer)</span></p>
+            <p data-en="Mentored members in backend development, APIs, version control, and ran technical workshops." data-ar="توجيه الأعضاء في تطوير الخوادم وAPI وإدارة الإصدارات وتقديم ورش عمل تقنية.">Mentored members in backend development, APIs, version control, and ran technical workshops.</p>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-inner">
-                <span class="logo">RM</span>
-                <p>
-                    <span data-en="© 2024 Reem Maher. Designed & Built with" data-ar="© 2024 ريم ماهر. صُمّم وبُني بـ">© 2024 Reem Maher. Designed & Built with</span>
-                    <i class="fa-solid fa-heart accent-heart"></i>
-                </p>
-                <a href="#hero" class="back-top">
-                    <i class="fa-solid fa-arrow-up"></i>
-                    <span data-en="Top" data-ar="أعلى">Top</span>
-                </a>
-            </div>
+  <!-- SERVICES -->
+  <section class="section services-section" id="services">
+    <div class="container">
+      <p class="section-eyebrow reveal" data-en="SERVICES" data-ar="الخدمات">SERVICES</p>
+      <h2 class="section-heading reveal">
+        <span data-en="What I " data-ar="ماذا ">What I </span><em data-en="Offer" data-ar="أقدم">Offer</em>
+      </h2>
+      <div class="services-grid">
+        <div class="srv-card reveal-stagger">
+          <div class="srv-icon"><i class="fa-solid fa-globe"></i></div>
+          <h3 data-en="Full-Stack Web" data-ar="تطوير الويب المتكامل">Full-Stack Web</h3>
+          <p data-en="Modern, scalable websites with React, Next.js, Node.js, and robust databases." data-ar="مواقع حديثة وقابلة للتوسع باستخدام React وNode.js وقواعد البيانات.">Modern, scalable websites with React, Next.js, Node.js, and robust databases.</p>
         </div>
-    </footer>
+        <div class="srv-card reveal-stagger">
+          <div class="srv-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+          <h3 data-en="Cross-Platform Mobile" data-ar="تطبيقات الموبايل">Cross-Platform Mobile</h3>
+          <p data-en="High-performance iOS & Android apps using React Native and Expo." data-ar="تطبيقات iOS وAndroid عالية الأداء بـ React Native وExpo.">High-performance iOS &amp; Android apps using React Native and Expo.</p>
+        </div>
+        <div class="srv-card reveal-stagger">
+          <div class="srv-icon"><i class="fa-solid fa-bolt"></i></div>
+          <h3 data-en="PWA & WordPress" data-ar="PWA وووردبريس">PWA & WordPress</h3>
+          <p data-en="Seamless Progressive Web Apps and customizable WordPress solutions." data-ar="تطبيقات ويب تقدمية سلسة وحلول ووردبريس قابلة للتخصيص.">Seamless Progressive Web Apps and customizable WordPress solutions.</p>
+        </div>
+        <div class="srv-card reveal-stagger">
+          <div class="srv-icon"><i class="fa-solid fa-brain"></i></div>
+          <h3 data-en="Gen AI Integration" data-ar="دمج الذكاء الاصطناعي">Gen AI Integration</h3>
+          <p data-en="Enhancing apps with intelligent features, automation, and predictive tools." data-ar="تحسين التطبيقات بميزات ذكية وأتمتة وأدوات تنبؤية.">Enhancing apps with intelligent features, automation, and predictive tools.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- script في آخر الـ body مباشرة — ده أهم حاجة -->
-    <script src="script.js"></script>
+  <!-- CONTACT -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <p class="section-eyebrow reveal" data-en="CONTACT" data-ar="التواصل">CONTACT</p>
+      <h2 class="section-heading reveal">
+        <span data-en="Let's " data-ar="لنبدأ ">Let's </span><em data-en="Connect" data-ar="التواصل">Connect</em>
+      </h2>
+      <div class="contact-grid">
+        <form class="contact-form reveal" id="contact-form">
+          <div class="form-row">
+            <input type="text"  id="f-name"    data-placeholder-en="Your name"  data-placeholder-ar="اسمك"               placeholder="Your name" required />
+            <input type="email" id="f-email"   data-placeholder-en="Your email" data-placeholder-ar="بريدك الإلكتروني"  placeholder="Your email" required />
+          </div>
+          <input type="text"    id="f-subject" data-placeholder-en="Subject"    data-placeholder-ar="الموضوع"            placeholder="Subject" />
+          <textarea             id="f-message" data-placeholder-en="Your message..." data-placeholder-ar="رسالتك..."     placeholder="Your message..." rows="5"></textarea>
+          <button type="submit" class="btn btn-primary send-btn" id="send-btn">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span data-en="Send Message" data-ar="إرسال الرسالة">Send Message</span>
+          </button>
+          <p class="form-ok" id="form-success">
+            <i class="fa-solid fa-circle-check"></i>
+            <span data-en="Message sent! I'll get back to you soon." data-ar="تم الإرسال! سأتواصل معك قريباً.">Message sent! I'll get back to you soon.</span>
+          </p>
+        </form>
+
+        <div class="contact-info reveal">
+          <h3 data-en="Get in touch" data-ar="تواصلي معي">Get in touch</h3>
+          <p data-en="Open to new opportunities, collaborations, or a friendly chat about design and code." data-ar="منفتحة على الفرص والتعاون أو أي نقاش عن التصميم والكود.">Open to new opportunities, collaborations, or a friendly chat about design and code.</p>
+          <div class="info-row"><span class="info-icon"><i class="fa-solid fa-envelope"></i></span><p>reemmaher712@gmail.com</p></div>
+          <div class="info-row"><span class="info-icon"><i class="fa-solid fa-phone"></i></span><p>+20 11 53533138</p></div>
+          <div class="info-row"><span class="info-icon"><i class="fa-solid fa-location-dot"></i></span><p data-en="Aswan, Egypt" data-ar="أسوان، مصر">Aswan, Egypt</p></div>
+          <div class="contact-socials">
+            <a href="https://github.com/Reem712" target="_blank" class="social-pill"><i class="fa-brands fa-github"></i> GitHub</a>
+            <a href="#" class="social-pill"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="logo">RM</span>
+        <p>
+          <span data-en="© 2026 Reem Maher — Designed & Built with" data-ar="© 2026 ريم ماهر — صُمّم وبُني بـ">© 2026 Reem Maher — Designed & Built with</span>
+          <i class="fa-solid fa-heart footer-heart"></i>
+        </p>
+        <a href="#hero" class="back-top">
+          <i class="fa-solid fa-arrow-up"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>

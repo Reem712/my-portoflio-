@@ -1,274 +1,304 @@
-/* =====================================================
-   script.js  — Reem Portfolio  ✅ Fixed Version
-===================================================== */
-
-// ══════════════════════════════════════════════════════
-// الـ script في آخر الـ body فمش محتاجين DOMContentLoaded
-// بس هنحطه عشان نضمن في أي حالة
-// ══════════════════════════════════════════════════════
-
+/* ═══════════════════════════════════════════════════
+   script.js — Reem Portfolio 2026
+═══════════════════════════════════════════════════ */
 (function () {
 
-    // ── HELPERS ───────────────────────────────────────
-    function $(sel) { return document.querySelector(sel); }
-    function $$(sel) { return document.querySelectorAll(sel); }
+  /* ── HELPERS ─────────────────────────────────── */
+  function $(s)  { return document.querySelector(s);  }
+  function $$(s) { return document.querySelectorAll(s); }
 
-    // ── LANGUAGE ──────────────────────────────────────
-    var currentLang = localStorage.getItem('lang') || 'en';
-    var htmlEl = document.documentElement;
+  /* ════════════════════════════════════════════════
+     LOADER
+  ════════════════════════════════════════════════ */
+  var loader = $('#loader');
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      if (loader) loader.classList.add('done');
+    }, 900);
+  });
 
-    function applyLanguage(lang) {
-        var isAr = lang === 'ar';
+  /* ════════════════════════════════════════════════
+     CUSTOM CURSOR
+  ════════════════════════════════════════════════ */
+  var dot  = $('#cursor-dot');
+  var ring = $('#cursor-ring');
 
-        htmlEl.setAttribute('lang', isAr ? 'ar' : 'en');
-        htmlEl.setAttribute('dir',  isAr ? 'rtl' : 'ltr');
+  if (dot && ring && window.matchMedia('(pointer: fine)').matches) {
+    var mx = 0, my = 0, rx = 0, ry = 0;
 
-        var label = document.getElementById('lang-label');
-        if (label) label.textContent = isAr ? 'EN' : 'AR';
+    // Apply cursor:none to all interactive elements dynamically
+    var cursorNoneEls = document.querySelectorAll('a, button, label, input, textarea, select, [role="button"]');
+    cursorNoneEls.forEach(function(el) { el.style.cursor = 'none'; });
 
-        // ✅ بنغير النص بس من غير ما نمسح الـ icons
-        $$('[data-en]').forEach(function (el) {
-            var text = el.getAttribute(isAr ? 'data-ar' : 'data-en');
-            if (!text) return;
-
-            // فحص لو في child elements (icons وغيرها)
-            var hasChildEl = false;
-            el.childNodes.forEach(function (node) {
-                if (node.nodeType === 1) hasChildEl = true; // ELEMENT_NODE = 1
-            });
-
-            if (hasChildEl) {
-                // غير الـ text nodes بس
-                el.childNodes.forEach(function (node) {
-                    if (node.nodeType === 3 && node.textContent.trim() !== '') { // TEXT_NODE = 3
-                        node.textContent = text;
-                    }
-                });
-            } else {
-                el.textContent = text;
-            }
-        });
-
-        // placeholders
-        $$('[data-placeholder-en]').forEach(function (el) {
-            el.placeholder = el.getAttribute(isAr ? 'data-placeholder-ar' : 'data-placeholder-en');
-        });
-
-        // typing
-        updateTypingPhrases(isAr);
-    }
-
-    var langToggle = document.getElementById('lang-toggle');
-    if (langToggle) {
-        langToggle.addEventListener('click', function () {
-            currentLang = currentLang === 'en' ? 'ar' : 'en';
-            localStorage.setItem('lang', currentLang);
-            applyLanguage(currentLang);
-        });
-    }
-
-    // تطبيق اللغة عند التحميل
-    applyLanguage(currentLang);
-
-    // ── THEME ─────────────────────────────────────────
-    var themeBtn = document.getElementById('theme-toggle');
-    var savedTheme = localStorage.getItem('theme') || 'dark';
-
-    // ✅ تطبيق الثيم المحفوظ فوراً
-    htmlEl.setAttribute('data-theme', savedTheme);
-    setThemeIcon(savedTheme);
-
-    if (themeBtn) {
-        themeBtn.addEventListener('click', function () {
-            var current = htmlEl.getAttribute('data-theme');
-            var next = current === 'dark' ? 'light' : 'dark';
-            htmlEl.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
-            setThemeIcon(next);
-        });
-    }
-
-    function setThemeIcon(t) {
-        if (!themeBtn) return;
-        // ✅ innerHTML آمن هنا — محتوى ثابت فقط
-        themeBtn.innerHTML = t === 'dark'
-            ? '<i class="fa-solid fa-sun"></i>'
-            : '<i class="fa-solid fa-moon"></i>';
-    }
-
-    // ── BURGER MENU ───────────────────────────────────
-    var burger  = document.getElementById('burger');
-    var navList = document.getElementById('nav-links');
-    var overlay = document.getElementById('mobile-overlay');
-
-    function toggleMenu(open) {
-        if (!burger || !navList || !overlay) return;
-        burger.classList.toggle('open', open);
-        navList.classList.toggle('open', open);
-        overlay.classList.toggle('show', open);
-        document.body.style.overflow = open ? 'hidden' : '';
-    }
-
-    if (burger) {
-        burger.addEventListener('click', function () {
-            toggleMenu(!navList.classList.contains('open'));
-        });
-    }
-    if (overlay) overlay.addEventListener('click', function () { toggleMenu(false); });
-
-    $$('.nav-item').forEach(function (link) {
-        link.addEventListener('click', function () { toggleMenu(false); });
+    document.addEventListener('mousemove', function (e) {
+      mx = e.clientX; my = e.clientY;
+      dot.style.left  = mx + 'px';
+      dot.style.top   = my + 'px';
     });
 
-    window.addEventListener('resize', function () {
-        if (window.innerWidth > 768) toggleMenu(false);
+    (function animRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top  = ry + 'px';
+      requestAnimationFrame(animRing);
+    })();
+
+    // Hover effect on interactive elements
+    var hoverEls = 'a, button, .btn, .btn-upload, .tech-item, .feat-card, .bento-card, .srv-card, .social-pill, .vsocial, .back-top, label';
+    document.addEventListener('mouseover', function (e) {
+      if (e.target.closest(hoverEls)) ring.classList.add('hover');
+    });
+    document.addEventListener('mouseout', function (e) {
+      if (e.target.closest(hoverEls)) ring.classList.remove('hover');
     });
 
-    // ── TYPING EFFECT ─────────────────────────────────
-    var typingEl  = document.getElementById('typing-text');
-    var phrasesEN = ['Creative Developer', 'UI/UX Designer', 'React Enthusiast', 'Brand Designer', 'Problem Solver'];
-    var phrasesAR = ['مطورة مبدعة', 'مصممة UI/UX', 'مهتمة بـ React', 'مصممة هوية بصرية', 'حلّالة مشكلات'];
+    document.addEventListener('mouseleave', function () { dot.style.opacity = '0'; ring.style.opacity = '0'; });
+    document.addEventListener('mouseenter', function () { dot.style.opacity = '1'; ring.style.opacity = '1'; });
+  }
 
-    var phrases    = currentLang === 'ar' ? phrasesAR : phrasesEN;
-    var pIdx       = 0;
-    var cIdx       = 0;
-    var isDeleting = false;
-    var typingTimer;
+  /* ════════════════════════════════════════════════
+     SCROLL PROGRESS BAR
+  ════════════════════════════════════════════════ */
+  var progressBar = $('#scroll-progress');
+  var navbar      = $('#navbar');
 
-    function typeLoop() {
-        if (!typingEl) return;
-        var cur = phrases[pIdx];
-        typingEl.textContent = isDeleting ? cur.slice(0, cIdx--) : cur.slice(0, cIdx++);
+  window.addEventListener('scroll', function () {
+    var scrolled = window.scrollY;
+    var total    = document.body.scrollHeight - window.innerHeight;
+    if (progressBar) progressBar.style.width = (scrolled / total * 100) + '%';
+    if (navbar) navbar.classList.toggle('scrolled', scrolled > 20);
+  }, { passive: true });
 
-        var speed = isDeleting ? 46 : 82;
-        if (!isDeleting && cIdx > cur.length)   { speed = 1800; isDeleting = true; }
-        else if (isDeleting && cIdx < 0)         { isDeleting = false; pIdx = (pIdx + 1) % phrases.length; speed = 360; }
+  /* ════════════════════════════════════════════════
+     LANGUAGE
+  ════════════════════════════════════════════════ */
+  var currentLang = localStorage.getItem('lang') || 'en';
+  var htmlEl = document.documentElement;
 
-        typingTimer = setTimeout(typeLoop, speed);
-    }
+  function applyLanguage(lang) {
+    var isAr = lang === 'ar';
+    htmlEl.setAttribute('lang', isAr ? 'ar' : 'en');
+    htmlEl.setAttribute('dir',  isAr ? 'rtl' : 'ltr');
 
-    // ✅ ابدأ الـ typing بعد لحظة صغيرة عشان تضمن DOM جاهز
-    setTimeout(typeLoop, 100);
+    var label = $('#lang-label');
+    if (label) label.textContent = isAr ? 'EN' : 'AR';
 
-    function updateTypingPhrases(isAr) {
-        clearTimeout(typingTimer);
-        phrases    = isAr ? phrasesAR : phrasesEN;
-        pIdx       = 0;
-        cIdx       = 0;
-        isDeleting = false;
-        if (typingEl) typingEl.textContent = '';
-        setTimeout(typeLoop, 50);
-    }
-
-    // ── CV UPLOAD ─────────────────────────────────────
-    var cvUpload = document.getElementById('cv-upload');
-    var cvBtn    = document.getElementById('cv-btn');
-
-    if (cvUpload && cvBtn) {
-        cvUpload.addEventListener('change', function (e) {
-            var file = e.target.files[0];
-            if (!file) return;
-            var url = URL.createObjectURL(file);
-            cvBtn.href     = url;
-            cvBtn.download = file.name;
-
-            var origHTML = cvBtn.innerHTML;
-            cvBtn.innerHTML = '<i class="fa-solid fa-circle-check"></i> <span>'
-                + (currentLang === 'ar' ? 'جاهز للتحميل' : 'Ready!') + '</span>';
-            setTimeout(function () { cvBtn.innerHTML = origHTML; }, 2500);
+    $$('[data-en]').forEach(function (el) {
+      var text = el.getAttribute(isAr ? 'data-ar' : 'data-en');
+      if (!text) return;
+      var hasChildEl = false;
+      el.childNodes.forEach(function (n) { if (n.nodeType === 1) hasChildEl = true; });
+      if (hasChildEl) {
+        el.childNodes.forEach(function (n) {
+          if (n.nodeType === 3 && n.textContent.trim()) n.textContent = text;
         });
-    }
-
-    // ── SCROLL ANIMATIONS ─────────────────────────────
-    var revObs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-            if (e.isIntersecting) {
-                e.target.style.opacity   = '1';
-                e.target.style.transform = 'translateY(0)';
-                revObs.unobserve(e.target);
-            }
-        });
-    }, { threshold: 0.1 });
-
-    $$('.feature-card,.skill-card,.project-card,.service-card,.timeline-item').forEach(function (el) {
-        el.style.opacity    = '0';
-        el.style.transform  = 'translateY(20px)';
-        el.style.transition = 'opacity .5s ease, transform .5s ease';
-        revObs.observe(el);
+      } else {
+        el.textContent = text;
+      }
     });
 
-    // ── SKILL BARS ────────────────────────────────────
-    var barObs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-            if (e.isIntersecting) {
-                e.target.querySelectorAll('.bar span').forEach(function (b) {
-                    b.style.animationPlayState = 'running';
-                });
-                barObs.unobserve(e.target);
-            }
-        });
-    }, { threshold: 0.35 });
+    $$('[data-placeholder-en]').forEach(function (el) {
+      el.placeholder = el.getAttribute(isAr ? 'data-placeholder-ar' : 'data-placeholder-en');
+    });
 
-    $$('.skill-card').forEach(function (c) { barObs.observe(c); });
+    updateTypingPhrases(isAr);
+  }
 
-    // ── ACTIVE NAV ────────────────────────────────────
-    var sections = $$('section[id], header[id]');
-    var navLinks = $$('.nav-links a');
+  var langBtn = $('#lang-toggle');
+  if (langBtn) {
+    langBtn.addEventListener('click', function () {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      localStorage.setItem('lang', currentLang);
+      applyLanguage(currentLang);
+    });
+  }
+  applyLanguage(currentLang);
 
-    var navObs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-            if (e.isIntersecting) {
-                navLinks.forEach(function (a) { a.classList.remove('active'); });
-                var active = $('.nav-links a[href="#' + e.target.id + '"]');
-                if (active) active.classList.add('active');
-            }
-        });
-    }, { threshold: 0.4 });
+  /* ════════════════════════════════════════════════
+     THEME
+  ════════════════════════════════════════════════ */
+  var themeBtn   = $('#theme-toggle');
+  var savedTheme = localStorage.getItem('theme') || 'dark';
+  htmlEl.setAttribute('data-theme', savedTheme);
+  setThemeIcon(savedTheme);
 
-    sections.forEach(function (s) { navObs.observe(s); });
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      htmlEl.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      setThemeIcon(next);
+    });
+  }
+  function setThemeIcon(t) {
+    if (!themeBtn) return;
+    themeBtn.innerHTML = t === 'dark'
+      ? '<i class="fa-solid fa-sun"></i>'
+      : '<i class="fa-solid fa-moon"></i>';
+  }
 
-    // ── NAVBAR SHADOW ON SCROLL ───────────────────────
-    var navbar = $('.navbar');
-    window.addEventListener('scroll', function () {
-        if (!navbar) return;
-        navbar.style.boxShadow = window.scrollY > 20
-            ? '0 4px 30px rgba(0,0,0,.25)' : '';
-    }, { passive: true });
+  /* ════════════════════════════════════════════════
+     BURGER MENU
+  ════════════════════════════════════════════════ */
+  var burger  = $('#burger');
+  var navList = $('#nav-links');
+  var overlay = $('#mobile-overlay');
 
-    // ── BACK TO TOP ───────────────────────────────────
-    var backTop = $('.back-top');
-    if (backTop) {
-        backTop.addEventListener('click', function (e) {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+  function toggleMenu(open) {
+    if (!burger || !navList || !overlay) return;
+    burger.classList.toggle('open', open);
+    navList.classList.toggle('open', open);
+    overlay.classList.toggle('show', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  if (burger)  burger.addEventListener('click', function () { toggleMenu(!navList.classList.contains('open')); });
+  if (overlay) overlay.addEventListener('click', function () { toggleMenu(false); });
+  $$('.nav-item').forEach(function (a) { a.addEventListener('click', function () { toggleMenu(false); }); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 768) toggleMenu(false); });
+
+  /* ════════════════════════════════════════════════
+     TYPING EFFECT
+  ════════════════════════════════════════════════ */
+  var typingEl   = $('#typing-text');
+  var phrasesEN  = ['Full-Stack Developer', 'UI/UX Designer', 'React Enthusiast', 'Mobile App Builder', 'Problem Solver'];
+  var phrasesAR  = ['مطورة Full-Stack', 'مصممة UI/UX', 'مهتمة بـ React', 'مطورة تطبيقات موبايل', 'حلّالة مشكلات'];
+  var phrases    = currentLang === 'ar' ? phrasesAR : phrasesEN;
+  var pIdx = 0, cIdx = 0, isDeleting = false, tTimer;
+
+  function typeLoop() {
+    if (!typingEl) return;
+    var cur = phrases[pIdx];
+    typingEl.textContent = isDeleting ? cur.slice(0, cIdx--) : cur.slice(0, cIdx++);
+    var speed = isDeleting ? 42 : 78;
+    if (!isDeleting && cIdx > cur.length)  { speed = 1800; isDeleting = true; }
+    else if (isDeleting && cIdx < 0)       { isDeleting = false; pIdx = (pIdx + 1) % phrases.length; speed = 350; }
+    tTimer = setTimeout(typeLoop, speed);
+  }
+  setTimeout(typeLoop, 1200);
+
+  function updateTypingPhrases(isAr) {
+    clearTimeout(tTimer);
+    phrases = isAr ? phrasesAR : phrasesEN;
+    pIdx = 0; cIdx = 0; isDeleting = false;
+    if (typingEl) typingEl.textContent = '';
+    setTimeout(typeLoop, 50);
+  }
+
+  /* ════════════════════════════════════════════════
+     COUNT-UP STATS
+  ════════════════════════════════════════════════ */
+  function countUp(el) {
+    var target = +el.getAttribute('data-target');
+    var duration = 1400;
+    var start = performance.now();
+    function step(now) {
+      var elapsed = now - start;
+      var progress = Math.min(elapsed / duration, 1);
+      // easeOutCubic
+      var ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(ease * target);
+      if (progress < 1) requestAnimationFrame(step);
     }
+    requestAnimationFrame(step);
+  }
 
-    // ── CONTACT FORM ──────────────────────────────────
-    var contactForm = document.getElementById('contact-form');
-    if (contactForm) {
-        contactForm.addEventListener('submit', function (e) {
-            e.preventDefault();
-            var btn = document.getElementById('send-btn');
-            var msg = document.getElementById('form-success');
-            if (!btn || !msg) return;
+  var statsObserved = false;
+  var statsObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting && !statsObserved) {
+        statsObserved = true;
+        $$('.stat-n').forEach(countUp);
+      }
+    });
+  }, { threshold: 0.5 });
 
-            btn.innerHTML  = '<i class="fa-solid fa-spinner fa-spin"></i> '
-                + (currentLang === 'ar' ? 'جاري الإرسال...' : 'Sending...');
-            btn.style.opacity = '0.75';
-            btn.disabled = true;
+  var statsEl = $('.about-stats');
+  if (statsEl) statsObs.observe(statsEl);
 
-            setTimeout(function () {
-                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span '
-                    + (currentLang === 'ar' ? 'data-en="Send Message" data-ar="إرسال الرسالة"' : 'data-en="Send Message" data-ar="إرسال الرسالة"')
-                    + '>' + (currentLang === 'ar' ? 'إرسال الرسالة' : 'Send Message') + '</span>';
-                btn.style.opacity = '1';
-                btn.disabled = false;
-                msg.style.display = 'flex';
-                contactForm.reset();
-                setTimeout(function () { msg.style.display = 'none'; }, 4500);
-            }, 1400);
-        });
-    }
+  /* ════════════════════════════════════════════════
+     REVEAL ON SCROLL
+  ════════════════════════════════════════════════ */
+  var revObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e, i) {
+      if (e.isIntersecting) {
+        var delay = e.target.classList.contains('reveal-stagger') ? (i % 4) * 90 : 0;
+        setTimeout(function () { e.target.classList.add('visible'); }, delay);
+        revObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
 
-})(); // IIFE — كل الكود في scope منفصل
+  $$('.reveal, .reveal-stagger').forEach(function (el) { revObs.observe(el); });
+
+  /* ════════════════════════════════════════════════
+     ACTIVE NAV LINK
+  ════════════════════════════════════════════════ */
+  var sections = $$('section[id], header[id]');
+  var navLinks = $$('.nav-links a');
+
+  var navObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        navLinks.forEach(function (a) { a.classList.remove('active'); });
+        var active = $('.nav-links a[href="#' + e.target.id + '"]');
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.35 });
+
+  sections.forEach(function (s) { navObs.observe(s); });
+
+  /* ════════════════════════════════════════════════
+     CV UPLOAD
+  ════════════════════════════════════════════════ */
+  var cvUpload = $('#cv-upload');
+  var cvBtn    = $('#cv-btn');
+
+  if (cvUpload && cvBtn) {
+    cvUpload.addEventListener('change', function (e) {
+      var file = e.target.files[0];
+      if (!file) return;
+      var url = URL.createObjectURL(file);
+      cvBtn.href = url; cvBtn.download = file.name;
+      var orig = cvBtn.innerHTML;
+      cvBtn.innerHTML = '<i class="fa-solid fa-circle-check"></i> <span>' + (currentLang === 'ar' ? 'جاهز!' : 'Ready!') + '</span>';
+      setTimeout(function () { cvBtn.innerHTML = orig; }, 2500);
+    });
+  }
+
+  /* ════════════════════════════════════════════════
+     CONTACT FORM
+  ════════════════════════════════════════════════ */
+  var form = $('#contact-form');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = $('#send-btn');
+      var msg = $('#form-success');
+      if (!btn || !msg) return;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ' + (currentLang === 'ar' ? 'جاري الإرسال...' : 'Sending...');
+      btn.disabled = true; btn.style.opacity = '.7';
+      setTimeout(function () {
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span data-en="Send Message" data-ar="إرسال الرسالة">' + (currentLang === 'ar' ? 'إرسال الرسالة' : 'Send Message') + '</span>';
+        btn.disabled = false; btn.style.opacity = '1';
+        msg.style.display = 'flex';
+        form.reset();
+        setTimeout(function () { msg.style.display = 'none'; }, 4500);
+      }, 1400);
+    });
+  }
+
+  /* ════════════════════════════════════════════════
+     BACK TO TOP
+  ════════════════════════════════════════════════ */
+  var backTop = $('.back-top');
+  if (backTop) {
+    backTop.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+})();
