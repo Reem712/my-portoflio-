@@ -97,25 +97,6 @@ img { display: block; max-width: 100%; }
 /* ═══════════════════════════════════════════════════
    CUSTOM CURSOR
 ═══════════════════════════════════════════════════ */
-.cursor-dot {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--a1);
-  position: fixed; top: 0; left: 0; z-index: 9998;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-  transition: transform .08s ease, opacity .2s;
-}
-.cursor-ring {
-  width: 30px; height: 30px; border-radius: 50%;
-  border: 1.5px solid rgba(16,185,129,.5);
-  position: fixed; top: 0; left: 0; z-index: 9997;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-  transition: transform .18s ease, width .2s, height .2s, border-color .2s;
-}
-.cursor-ring.hover { width: 46px; height: 46px; border-color: var(--a1); }
-@media (pointer: coarse) { .cursor-dot, .cursor-ring { display: none; } body { cursor: auto; } }
-
 /* ═══════════════════════════════════════════════════
    SCROLL PROGRESS
 ═══════════════════════════════════════════════════ */
@@ -835,6 +816,23 @@ img { display: block; max-width: 100%; }
 /* Contact form textarea resize handle match theme */
 .contact-form textarea { resize: vertical; min-height: 120px; }
 
+/* Form feedback messages */
+.form-ok, .form-err {
+  display: none; align-items: center; gap: 8px;
+  font-size: .84rem; font-weight: 500; margin-top: 10px;
+  padding: 10px 14px; border-radius: var(--radius-sm);
+}
+.form-ok {
+  color: var(--a1);
+  background: rgba(16,185,129,.07);
+  border: 1px solid rgba(16,185,129,.2);
+}
+.form-err {
+  color: #f87171;
+  background: rgba(248,113,113,.07);
+  border: 1px solid rgba(248,113,113,.2);
+}
+
 /* Marquee pause on hover */
 .marquee-section:hover .marquee-inner { animation-play-state: paused; }
 
@@ -843,6 +841,123 @@ img { display: block; max-width: 100%; }
   background: rgba(240,247,244,.9);
   color: var(--soft);
 }
+
+/* ── Spotlight effect on project cards ── */
+.proj-card { --mx: 50%; --my: 50%; }
+.proj-card .proj-spotlight {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(
+    300px circle at var(--mx) var(--my),
+    rgba(16,185,129,.07) 0%,
+    transparent 70%
+  );
+  opacity: 0; transition: opacity .35s ease;
+}
+.proj-card:hover .proj-spotlight { opacity: 1; }
+
+/* ── Magnetic btn glow pulse ── */
+.btn-primary {
+  position: relative; overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute; inset: -2px;
+  background: var(--grad);
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity .3s ease;
+  z-index: -1;
+  filter: blur(10px);
+}
+.btn-primary:hover::before { opacity: .6; }
+
+/* ── Staggered proj cards ── */
+.proj-card:nth-child(1) { transition-delay: 0ms; }
+.proj-card:nth-child(2) { transition-delay: 80ms; }
+.proj-card:nth-child(3) { transition-delay: 160ms; }
+.proj-card:nth-child(4) { transition-delay: 240ms; }
+
+.proj-card.reveal { opacity: 0; transform: translateY(24px); transition: opacity .55s ease, transform .55s ease; }
+.proj-card.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── Noise texture overlay (subtle depth) ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 9999;
+  pointer-events: none;
+  opacity: .025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+}
+
+/* ── Footer upgrade ── */
+.footer {
+  padding: 40px 0 28px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+.footer-inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 20px;
+}
+.footer-center { text-align: center; }
+.footer-center p { color: var(--muted); font-size: .78rem; display: flex; align-items: center; justify-content: center; gap: 5px; }
+.footer-status {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(16,185,129,.07); border: 1px solid rgba(16,185,129,.18);
+  padding: 5px 13px; border-radius: 50px;
+  font-size: .7rem; font-weight: 600; color: var(--a1);
+  margin-bottom: 8px;
+}
+.footer-status-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--a1); animation: pulseGlow 2s ease-in-out infinite;
+}
+.footer-socials { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
+.footer-social {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--border); color: var(--muted);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .76rem;
+  transition: border-color .2s, color .2s, transform .2s, box-shadow .2s;
+}
+.footer-social:hover {
+  border-color: var(--a1); color: var(--a1);
+  transform: translateY(-2px); box-shadow: var(--glow);
+}
+
+/* ── Timeline dot smooth transition ── */
+.tl-dot { transition: box-shadow .3s ease, transform .3s ease; }
+.tl-item:hover .tl-dot {
+  box-shadow: var(--glow-h), 0 0 20px rgba(16,185,129,.4);
+  transform: scale(1.12);
+}
+
+/* ── Hover tilt on feature/service cards ── */
+.feat-card:hover { transform: translateY(-5px) rotate(.35deg); }
+.srv-card:hover  { transform: translateY(-5px) rotate(-.25deg); }
+
+/* ── Focus visible for accessibility ── */
+:focus-visible {
+  outline: 2px solid var(--a1);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Text selection color ── */
+::selection { background: rgba(16,185,129,.22); color: var(--text); }
+
+/* ── Active nav glow ── */
+.nav-links a.active {
+  color: var(--a1);
+  text-shadow: 0 0 14px rgba(16,185,129,.4);
+}
+
+/* ── Section dividers ── */
+.section + .section { border-top: 1px solid var(--border); }
 
 /* ═══════════════════════════════════════════════════
    RTL

@@ -8,6 +8,13 @@
   function $$(s) { return document.querySelectorAll(s); }
 
   /* ════════════════════════════════════════════════
+     EMAILJS INIT
+  ════════════════════════════════════════════════ */
+  if (typeof emailjs !== 'undefined') {
+    emailjs.init('lTjZoySENk8r4b7GL');
+  }
+
+  /* ════════════════════════════════════════════════
      LOADER
   ════════════════════════════════════════════════ */
   var loader = $('#loader');
@@ -16,46 +23,6 @@
       if (loader) loader.classList.add('done');
     }, 900);
   });
-
-  /* ════════════════════════════════════════════════
-     CUSTOM CURSOR
-  ════════════════════════════════════════════════ */
-  var dot  = $('#cursor-dot');
-  var ring = $('#cursor-ring');
-
-  if (dot && ring && window.matchMedia('(pointer: fine)').matches) {
-    var mx = 0, my = 0, rx = 0, ry = 0;
-
-    // Apply cursor:none to all interactive elements dynamically
-    var cursorNoneEls = document.querySelectorAll('a, button, label, input, textarea, select, [role="button"]');
-    cursorNoneEls.forEach(function(el) { el.style.cursor = 'none'; });
-
-    document.addEventListener('mousemove', function (e) {
-      mx = e.clientX; my = e.clientY;
-      dot.style.left  = mx + 'px';
-      dot.style.top   = my + 'px';
-    });
-
-    (function animRing() {
-      rx += (mx - rx) * 0.12;
-      ry += (my - ry) * 0.12;
-      ring.style.left = rx + 'px';
-      ring.style.top  = ry + 'px';
-      requestAnimationFrame(animRing);
-    })();
-
-    // Hover effect on interactive elements
-    var hoverEls = 'a, button, .btn, .btn-upload, .tech-item, .feat-card, .bento-card, .srv-card, .social-pill, .vsocial, .back-top, label';
-    document.addEventListener('mouseover', function (e) {
-      if (e.target.closest(hoverEls)) ring.classList.add('hover');
-    });
-    document.addEventListener('mouseout', function (e) {
-      if (e.target.closest(hoverEls)) ring.classList.remove('hover');
-    });
-
-    document.addEventListener('mouseleave', function () { dot.style.opacity = '0'; ring.style.opacity = '0'; });
-    document.addEventListener('mouseenter', function () { dot.style.opacity = '1'; ring.style.opacity = '1'; });
-  }
 
   /* ════════════════════════════════════════════════
      SCROLL PROGRESS BAR
@@ -269,26 +236,90 @@
   }
 
   /* ════════════════════════════════════════════════
-     CONTACT FORM
+     CONTACT FORM — EmailJS
   ════════════════════════════════════════════════ */
-  var form = $('#contact-form');
+  var form    = $('#contact-form');
+  var formOk  = $('#form-success');
+  var formErr = $('#form-error');
+
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var btn = $('#send-btn');
-      var msg = $('#form-success');
-      if (!btn || !msg) return;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ' + (currentLang === 'ar' ? 'جاري الإرسال...' : 'Sending...');
-      btn.disabled = true; btn.style.opacity = '.7';
-      setTimeout(function () {
-        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span data-en="Send Message" data-ar="إرسال الرسالة">' + (currentLang === 'ar' ? 'إرسال الرسالة' : 'Send Message') + '</span>';
-        btn.disabled = false; btn.style.opacity = '1';
-        msg.style.display = 'flex';
-        form.reset();
-        setTimeout(function () { msg.style.display = 'none'; }, 4500);
-      }, 1400);
+      if (!btn) return;
+
+      // Reset feedback
+      if (formOk)  formOk.style.display  = 'none';
+      if (formErr) formErr.style.display = 'none';
+
+      // Loading state
+      var origHTML = btn.innerHTML;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> '
+        + (currentLang === 'ar' ? 'جاري الإرسال...' : 'Sending...');
+      btn.disabled = true;
+      btn.style.opacity = '.72';
+
+      if (typeof emailjs === 'undefined') {
+        // Fallback if emailjs not loaded
+        setTimeout(function () {
+          btn.innerHTML = origHTML; btn.disabled = false; btn.style.opacity = '1';
+          if (formErr) { formErr.style.display = 'flex'; }
+        }, 800);
+        return;
+      }
+
+      emailjs.sendForm('service_qiuu8bl', 'template_5hz7iah', form)
+        .then(function () {
+          btn.innerHTML = origHTML; btn.disabled = false; btn.style.opacity = '1';
+          if (formOk) {
+            formOk.style.display = 'flex';
+            setTimeout(function () { formOk.style.display = 'none'; }, 5000);
+          }
+          form.reset();
+        }, function () {
+          btn.innerHTML = origHTML; btn.disabled = false; btn.style.opacity = '1';
+          if (formErr) {
+            formErr.style.display = 'flex';
+            setTimeout(function () { formErr.style.display = 'none'; }, 5000);
+          }
+        });
     });
   }
+
+  /* ════════════════════════════════════════════════
+     SPOTLIGHT EFFECT ON PROJECT CARDS
+  ════════════════════════════════════════════════ */
+  $$('.proj-card').forEach(function (card) {
+    // Inject spotlight div
+    var spotlight = document.createElement('div');
+    spotlight.className = 'proj-spotlight';
+    card.appendChild(spotlight);
+
+    card.addEventListener('mousemove', function (e) {
+      var rect = card.getBoundingClientRect();
+      var x = ((e.clientX - rect.left) / rect.width  * 100).toFixed(1) + '%';
+      var y = ((e.clientY - rect.top)  / rect.height * 100).toFixed(1) + '%';
+      card.style.setProperty('--mx', x);
+      card.style.setProperty('--my', y);
+    });
+  });
+
+  /* ════════════════════════════════════════════════
+     MAGNETIC BUTTONS
+  ════════════════════════════════════════════════ */
+  $$('.btn-primary, .btn-ghost, .btn-outline').forEach(function (btn) {
+    btn.addEventListener('mousemove', function (e) {
+      var rect = btn.getBoundingClientRect();
+      var cx   = rect.left + rect.width  / 2;
+      var cy   = rect.top  + rect.height / 2;
+      var dx   = (e.clientX - cx) * 0.28;
+      var dy   = (e.clientY - cy) * 0.28;
+      btn.style.transform = 'translate(' + dx + 'px, ' + dy + 'px) translateY(-3px)';
+    });
+    btn.addEventListener('mouseleave', function () {
+      btn.style.transform = '';
+    });
+  });
 
   /* ════════════════════════════════════════════════
      BACK TO TOP
